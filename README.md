@@ -1,36 +1,59 @@
 # Sabrina Ni | Public Policy Research & Visual Communication
 
-Graduate coursework on voting participation, economic inequality, and policy decision-making, presented through concise analysis and data visualization.
+A portfolio of data visualization, policy analysis, and art: communicating evidence through charts, clear interpretation, and visual storytelling.
 
 **University of Chicago Harris School of Public Policy, MPP expected June 2027**  
 University College London, BA Philosophy, First Class Honours  
 Contact: niy@uchicago.edu
 
-## Start here: work schedules and voting participation
+## Selected data visualizations
 
-**Question:** How can researchers study the relationship between work flexibility and voting when the two measures come from separate surveys?
+These examples show different ways to communicate policy-relevant evidence: a coefficient plot for estimates and uncertainty, a bar chart for model comparisons, and heatmaps for error patterns. The projects come from PPHA 30545, Machine Learning for Public Policy (Fall 2026).
 
-For a Machine Learning for Public Policy course project, I used semi-synthetic teaching versions of two Current Population Survey supplements. I trained a support vector machine on work-schedule data, selected its settings using five-fold cross-validation, and imputed work flexibility for 5,000 observations in the voting data.
+### Estimates and uncertainty: education and wage income
 
-The reported results show a roughly **32 percentage-point association** between predicted work flexibility and voting, increasing to approximately **45 points** under the project's measurement-error adjustment. The selected classifier's cross-validation error was **13.8%**.
+![Regression estimates and confidence intervals for wage income](figures/fig2_wage_coefficients.png)
 
-**Interpretation matters:** These estimates describe an association in teaching data. They do not establish that flexible work causes voting or that an Election Day holiday would raise turnout by these amounts. The adjustment depends on its assumptions, and demographic predictors may themselves be associated with voting.
+**Communication focus:** A common horizontal scale supports comparison across estimates; intervals show uncertainty and a zero reference line anchors interpretation. These are conditional associations, not causal effects.
+
+[Read the question, methods, findings, and limitations](FULL_PORTFOLIO.md#2-returns-to-education-and-the-wage-gap)
+
+### Comparing performance: tax-audit targeting
+
+![Validation error rates across tax-audit classifiers](figures/fig3_audit_error_rates.png)
+
+**Communication focus:** Direct percentage labels make the model comparison easy to scan. Error rates need context: the sample contains firms already selected for audits, so the results may not generalize to other firms.
+
+![False-positive and false-negative counts across four classifiers](figures/fig5_confusion_matrices.png)
+
+**Communication focus:** Consistent panel scales and explicit actual/predicted axes let readers inspect the errors behind a headline accuracy measure. The panels show why false positives and false negatives deserve separate attention.
+
+[Read the analysis and selection-bias caveat](FULL_PORTFOLIO.md#3-targeting-tax-audits)
+
+### Communicating a policy association: work schedules and voting
 
 ![Cross-validation error across SVM settings](figures/fig1a_svm_cv_heatmap.png)
 
-![Unadjusted and measurement-error-adjusted voting associations](figures/fig1b_bias_correction.png)
+For this course project, I used semi-synthetic teaching versions of two Current Population Survey supplements. A support vector machine predicted work flexibility, which was then imputed for 5,000 observations in the voting data. The selected classifier's cross-validation error was 13.8%.
 
-This project illustrates integrating information across sources, checking model performance, communicating findings, and explaining limits relevant to policy interpretation.
+The reported association between predicted work flexibility and voting was approximately 32 percentage points, or about 45 points under the coursework's measurement-error adjustment. This is an association in teaching data; it does not establish the effect of flexible work or an Election Day holiday on turnout.
 
-## Additional projects
+[Read the complete project](FULL_PORTFOLIO.md#1-is-flexible-work-associated-with-voting)
 
-| Project | Research and communication focus | Read more |
-| --- | --- | --- |
-| Education and wage income | Summarizing regression estimates, uncertainty, and limits of observational evidence | [Analysis and figures](FULL_PORTFOLIO.md#2-returns-to-education-and-the-wage-gap) |
-| Tax-audit targeting | Comparing false positives and false negatives; explaining selection bias in administrative data | [Analysis and figures](FULL_PORTFOLIO.md#3-targeting-tax-audits) |
-| Art and design | Visual storytelling, spatial reasoning, and communicating complex ideas | [Selected work](FULL_PORTFOLIO.md#part-iii-art-and-design) |
+## Art, composition, and visual storytelling
 
-[Browse the complete portfolio](FULL_PORTFOLIO.md) · [View the original seven-page PDF](portfolio.pdf)
+Selected work from my 2018–2021 art portfolio includes drawing, painting, architectural models, CAD, Photoshop, and Illustrator. These pieces complement the data projects with examples of composition, spatial reasoning, and visual narrative.
+
+<p>
+<img src="art/plate_p03.jpg" width="48%" alt="The Other Side of Cities: urban design and social interaction">
+<img src="art/plate_p08.jpg" width="48%" alt="Spatial studies and models interpreting a painting">
+</p>
+
+[Browse selected art and design](FULL_PORTFOLIO.md#part-iii-art-and-design) · [Open the complete art portfolio](art/Sabrina_Ni_Art_Portfolio_full.pdf)
+
+## Complete portfolio
+
+[Browse all projects, figures, and artwork](FULL_PORTFOLIO.md) · [View the original seven-page PDF](portfolio.pdf)
 
 ## Code and evidence
 
@@ -64,7 +87,7 @@ python code/make_figures.py --output-dir /tmp/portfolio-figures
 ## Repository guide
 
 ```text
-README.md                 Research overview and featured voting project
+README.md                 Selected data visualizations and design work
 FULL_PORTFOLIO.md         Complete data, visualization, and art portfolio
 portfolio.pdf             Supplied original PDF, retained unchanged
 code/make_figures.py      Redraws five figures from reported results
